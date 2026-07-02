@@ -54,7 +54,7 @@ Streamlit Web App (Deployed on Hugging Face)
 ##  Dataset
 
 - **Enron Email Dataset** (Kaggle)
-- 20,000 raw emails loaded
+- 30,000 raw emails loaded
 - ~8,000 clean emails after preprocessing
 
 ---
