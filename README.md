@@ -1,6 +1,6 @@
 # Smart Email Reply Model
 
-An end-to-end NLP + Deep Learning pipeline that automatically analyzes incoming emails and generates smart, context-aware reply suggestions based on **intent classification** and **sentiment analysis**.
+A Streamlit email assistant that combines **keyword-based intent detection**, a **pretrained DistilBERT sentiment pipeline**, and **template-based reply suggestions**. It provides three draft styles (short, formal, and detailed); it does not currently fine-tune a DistilBERT intent classifier or generate free-form replies with an LLM.
 
 ---
 
@@ -38,6 +38,16 @@ Streamlit Web App (Deployed on Hugging Face)
 
 ---
 
+## What the current implementation actually does
+
+The checked-in `app/app.py` is the source of truth for runtime behavior:
+
+1. **Intent detection:** a deterministic, ordered keyword matcher maps the email to one of seven intent labels (or `general`). It is not a trained 7-class DistilBERT classifier.
+2. **Sentiment analysis:** Hugging Face Transformers loads the pretrained `distilbert-base-uncased-finetuned-sst-2-english` sentiment pipeline. The app passes a truncated email string to the pipeline; this model predicts positive/negative sentiment.
+3. **Reply generation:** the app selects from predefined templates based on the intent/sentiment pair. The three outputs are variations of those templates, not model-generated text.
+
+The notebooks and dataset workflow are separate from this live inference path. Dataset loading or preprocessing does not, by itself, mean the deployed app uses a fine-tuned intent model. See [docs/model-behavior.md](docs/model-behavior.md) for the implementation boundary and suggested next steps.
+
 ##  Stages
 
 | Stage | Description | Tech Used |
@@ -63,7 +73,7 @@ Streamlit Web App (Deployed on Hugging Face)
 
 - **Language** — Python 3.12
 - **NLP** — NLTK, Regex
-- **Deep Learning** — HuggingFace Transformers, DistilBERT
+- **Pretrained sentiment model** — Hugging Face Transformers, DistilBERT (SST-2)
 - **Web App** — Streamlit
 - **Deployment** — Hugging Face Spaces
 - **Dataset** — Enron Email Dataset (Kaggle)
