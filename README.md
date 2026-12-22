@@ -78,7 +78,7 @@ smart_email_reply/
 │   └── app.py                          # Streamlit web app
 ├── data/
 │   ├── raw/                            # Raw dataset (not tracked)
-│   └── processed/                      # Processed CSVs (not tracked)
+│   └── processed/                      # Processed CSVs (currently tracked)
 ├── src/
 │   ├── stage1_from_csv.ipynb           # Data loading & cleaning
 │   ├── stage2_preprocessing.ipynb      # NLP preprocessing
@@ -150,10 +150,14 @@ streamlit run app/app.py
 **Nand Kishor Kumar**  
 B.Tech CSE (AI/ML) — IILM University, Greater Noida  
 [![GitHub](https://img.shields.io/badge/GitHub-nandkishor--ux-black?logo=github)](https://github.com/nandkishor-ux)  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin)](https://www.linkedin.com/in/nandkishor-ux)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin)](https://www.linkedin.com/in/nandkishorkr)
 
 ---
 
 ##  License
 
 This project is licensed under the MIT License.
+
+## Data privacy
+
+The inference app does not require the training email CSV files. Review the processed dataset for personal information and redistribution permissions before sharing or deploying; do not submit confidential email text to public demos. Generated replies are suggestions and should be reviewed before sending.
